@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeroDukan</title>
+  <link rel="icon" type="image/png" href="image/icon.png">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/category.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="nav-container">
+    <div class="logo">MeroDukan</div>
+    <div class="hamburger" id="hamburger">&#9776;</div>
+    <ul id="nav-links" class="nav-links">
+      <li><a href="/home">Home</a></li>
+      <li><a href="/categories">Categories</a></li>
+      <li><a href="/cart">Cart</a></li>
+      <li class="dropdown">
+        <a href="javascript:void(0)" id="dropdownToggle"><i class="fa-solid fa-circle-user"></i> ⬇</a>
+        <ul class="dropdown-content" id="dropdownMenu">
+          <% if (username) { %>
+            <li><a href="/logout">Logout 😔</a></li>
+          <% } else { %>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/signup">Signup</a></li>
+          <% } %>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Categories -->
+<div class="container">
+  <h1>Product Categories</h1>
+  <div id="categoriesContainer"></div>
+</div>
+
+<!-- Footer -->
+<section class="footer">
+  <div class="foot">
+    <p>&#169; 2025 <strong>MeroDukan.</strong> All rights reserved</p>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      const categoryRes = await fetch("https://api.escuelajs.co/api/v1/categories");
+      const allCategories = await categoryRes.json();
+
+      const categoriesContainer = document.getElementById("categoriesContainer");
+      categoriesContainer.innerHTML = "";
+
+      // Target categories
+      const selectedCategories = ["Clothes", "Electronics", "Furniture", "Shoes"];
+
+      for (const catName of selectedCategories) {
+        const category = allCategories.find(c => c.name.toLowerCase() === catName.toLowerCase());
+        if (!category) continue;
+
+        // Fetch products for this category
+        const productsRes = await fetch(`https://api.escuelajs.co/api/v1/categories/${category.id}/products`);
+        const products = await productsRes.json();
+
+        // Build HTML for the category
+        const productCards = products.slice(0, 4).map(product => `
+          <div class="product-card">
+            <div class="product-top">
+              <a href="/description/${product.id}">
+                <img src="${product.images[0]}" alt="${product.title}">
+              </a>
+            </div>
+            <div class="product-bottom">
+              <h3>${product.title}</h3>
+              <h5>$${product.price}</h5>
+            </div>
+          </div>
+        `).join('');
+
+        categoriesContainer.innerHTML += `
+          <div class="title-box"><h2>${category.name}</h2></div>
+          <div class="col3">${productCards}</div>
+        `;
+      }
+    } catch (error) {
+      console.error("Error fetching categories and products:", error);
+    }
+  });
+</script>
+
+
+<script src="/home.js"></script>
+</body>
+</html>

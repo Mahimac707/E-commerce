@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeroDukan</title>
+  <link rel="icon" type="image/png" href="image/icon.png">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/cart.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">MeroDukan</div>
+      <div class="hamburger" id="hamburger">&#9776;</div>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="/home">Home</a></li>
+        <li><a href="/categories">Categories</a></li>
+        <li><a href="/cart">Cart</a></li>
+        <li class="dropdown">
+          <a href="javascript:void(0)" id="dropdownToggle">
+            <i class="fa-solid fa-circle-user"></i> ⬇
+          </a>
+          <ul class="dropdown-content" id="dropdownMenu">
+            <% if (username) { %>
+              <li><a href="/logout">Logout 😔</a></li>
+            <% } else { %>
+              <li><a href="/login">Login</a></li>
+              <li><a href="/signup">Signup</a></li>
+            <% } %>
+          </ul>
+        </li>
+        
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  
+  <% if (cartItems.length > 0) { %>
+    <% let total = 0; %>
+    <% cartItems.forEach(item => { %>
+      <% total += parseFloat(item.price) * parseInt(item.quantity); %>
+
+      <div class="cart-item">
+        <div class="cart-img">
+          <img src="<%= item.image %>" alt="<%= item.title %>">
+
+        </div>
+        <div class="cart-info">
+          <h3><%= item.title %></h3>
+          <p>₹<%= item.price %></p>
+          <p>Size: <%= item.size %></p>
+          <p>
+            <% let colorStyle = item.color ? item.color.toLowerCase() : 'gray'; %>
+            Color:
+            <span style="display: inline-block; width: 20px; height: 20px; border-radius: 5px;">
+            </span>
+            <%= item.color %>
+          </p>
+           
+  
+          <div class="quantity">
+            <button>-</button>
+            <span><%= item.quantity %></span>
+            <button>+</button>
+          </div>
+
+          <form action="/remove-from-cart" method="POST" class="delete-form">
+            <input type="hidden" name="title" value="<%= item.title %>">
+            <button type="submit" class="delete-btn">
+              <i class="fas fa-trash-alt"></i> Remove </button>
+          </form>
+        </div>
+      </div>
+    <% }); %>
+    <div class="cart-total">
+      <h3>Total: ₹<%= total.toFixed(2) %></h3>
+      <button class="checkout-btn">Checkout</button>
+    </div>
+  <% } else { %>
+    <p>Your cart is empty.</p>
+  <% } %>
+  
+
+  <section class="footer">
+    <div class="foot">
+      <p>&#169 2025<strong>MeroDukan.</strong>All right reserved</p>
+    </div>
+  </section>
+  
+<script src="/home.js"></script>
+
+</body>
+</html>

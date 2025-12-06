@@ -1,0 +1,234 @@
+/* Reset some default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    padding-top: 60px; /* for nav bar spacing */
+  }
+  
+  /* Top Navigation Bar */
+  .top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 10px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+  }
+  
+  .nav-button {
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #333;
+    transition: transform 0.2s;
+  }
+  
+  .nav-button:hover {
+    transform: scale(1.2);
+  }
+  
+  .nav-title {
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    flex: 1;
+    color: #333;
+    margin-left: -20px;
+  }
+  
+  /* Product Container */
+  .product-container {
+    
+    background: rgb(73, 72, 72);
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 1000px;
+    margin: 20px auto;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+    gap: 20px;
+  }
+  
+  .product-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .product-image img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 10px;
+  }
+  
+  .product-details {
+    flex: 1;
+    margin-left: 30px;
+    padding-top: 10px;
+    min-width: 280px;
+  }
+  
+  .product-title {
+    font-size: 30px;
+    margin-bottom: 15px;
+    color: #5cfcff;
+  }
+  
+  .product-description {
+    font-size: 20px;
+    color: yellowgreen;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  
+  .product-price {
+    font-size: 30px;
+    font-weight: bold;
+    color: yellow;
+    margin-bottom: 25px;
+  }
+  
+  /* Options Section */
+  .product-options {
+    margin-bottom: 20px;
+    color: #5cfcff;
+    font-size: 20px;
+  }
+  
+  .product-options select {
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  
+  /* Quantity Section */
+  .quantity-selector {
+    font-size: 20px;
+    color: #5cfcff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .quantity-selector button {
+    background-color: #ddd;
+    border: none;
+    padding: 6px 12px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .quantity-selector input {
+    width: 40px;
+    text-align: center;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  /* Buttons Section */
+  .product-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+  
+  .product-buttons button {
+    padding: 10px 20px;
+    border: none;
+    color: #333;
+    cursor: pointer;
+    border-radius: 20px;
+    font-size: 20px;
+    transition: background 0.3s ease;
+  }
+  
+  .Cart {
+    background: rgb(226, 223, 223);
+  }
+  
+  .Cart:hover {
+    background: #1c7c32;
+  }
+  
+  .buy-now {
+    background: rgb(234, 230, 230);
+  }
+  
+  .buy-now:hover {
+    background: #1c7c32;
+  }
+  
+  /* Heart icon toggle */
+  .nav-button .fas.fa-heart {
+    color: red;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .product-container {
+      flex-direction: column;
+      align-items: center;
+      padding: 15px;
+    }
+  
+    .product-details {
+      margin-left: 0;
+      padding-top: 20px;
+      text-align: center;
+    }
+  
+    .product-buttons {
+      justify-content: center;
+    }
+  
+    .product-title {
+      font-size: 24px;
+    }
+  
+    .product-description {
+      font-size: 16px;
+    }
+  
+    .product-price {
+      font-size: 24px;
+    }
+  
+    .nav-title {
+      font-size: 24px;
+    }
+  }
+  
+  /*Back to home*/
+  .back{
+    text-align: center; 
+    margin: 10px 0;
+  }
+
+  .Back{
+    padding: 10px;
+    border-radius: 0 10px;
+    max-width: 7rem;
+    background-color: #5cfcff;
+    cursor: pointer;
+  }
+  .Back:hover{
+    background-color: #1c7c32;
+    color: #333;
+  }

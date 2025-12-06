@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeroDukan</title>
+  <link rel="icon" type="image/png" href="image/icon.png">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="nav-container">
+    <div class="logo">MeroDukan</div>
+    <div class="hamburger" id="hamburger">&#9776;</div>
+    <ul id="nav-links" class="nav-links">
+      <li><a href="/home">Home</a></li>
+      <li><a href="/categories">Categories</a></li>
+      <li><a href="/cart">Cart</a></li>
+      <li class="dropdown">
+        <a href="javascript:void(0)" id="dropdownToggle"><i class="fa-solid fa-circle-user"></i> ⬇</a>
+        <ul class="dropdown-content" id="dropdownMenu">
+          <% if (username) { %>
+            <li><a href="/logout">Logout 😔</a></li>
+          <% } else { %>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/signup">Signup</a></li>
+          <% } %>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Welcome Message -->
+<div class="container">
+  <h1>Welcome to MeroDukan</h1>
+  <p>The best online store to buy anything you need!</p>
+</div>
+
+<!-- Search -->
+<div class="search-section">
+  <input type="text" id="searchInput" placeholder="🔍 Search for products..." style="padding: 10px; width: 60%; max-width: 400px;">
+  <button onclick="location.href='/search?query=' + encodeURIComponent(searchInput.value)" class="btn">Search</button>
+</div>
+
+<!--card box-->
+
+<div class="slider-container">
+  <button class="arrow left" id="prevBtn">&#10094;</button>
+
+  <div class="slider-wrapper">
+    <div class="slider" id="slider">
+      <!-- Card 1 -->
+      <div class="card">
+        <div class="card-text">
+          <h2>Watch</h2>
+          <p>Explore the beauty of watch with angles.</p>
+          <button>Explore</button>
+        </div>
+        <div class="card-img">
+          <img src="/image/watch.jpg" alt="Watch">
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <div class="card-text">
+          <h2>Laptop</h2>
+          <p>Discover the latest in technology and innovation.</p>
+          <button>Explore</button>
+        </div>
+        <div class="card-img">
+          <img src="/image/laptop.jpg" alt="Laptop">
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <div class="card-text">
+          <h2>Clothes</h2>
+          <p>Find your next adventure from stylish clothes.</p>
+          <button>Explore</button>
+        </div>
+        <div class="card-img">
+          <img src="/image/printer.jpg" alt="Clothes">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="arrow right" id="nextBtn">&#10095;</button>
+</div>
+
+<!-- Product List -->
+<section class="On Sale">
+  <div class="container">
+    <div class="title-box"><h2>Today Sale!</h2></div>
+    <div class="col2" id="productContainer"></div>
+  </div>
+</section>
+
+<!--servics-->
+<section class="Services">
+   <div class="container">
+    <h3>Our Services</h3>
+    <div class="services-container">
+      <div class="service-box">
+        <img src="/image/icon.png" alt="Icon">
+        <div class="service-text">
+          <p><strong>100% Original items</strong> are available at company</p>
+        </div>
+      </div>
+      <div class="service-box">
+        <img src="/image/icon.png" alt="Icon">
+        <div class="service-text">
+          <p><strong>Return within 30 days</strong> of receiving your order</p>
+        </div>
+      </div>
+      <div class="service-box">
+        <img src="/image/icon.png" alt="Icon">
+        <div class="service-text">
+          <p><strong>Free delivery</strong> on all orders above ₹499</p>
+        </div>
+      </div>
+      <div class="service-box">
+        <img src="/image/icon.png" alt="Icon">
+        <div class="service-text">
+          <p><strong>Pay online</strong> via cards, wallets, UPI</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="media">
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-github"></i>
+      <i class="fa-brands fa-twitter"></i>
+      <i class="fa-brands fa-square-instagram"></i>
+      <i class="fa-solid fa-envelopes-bulk"></i>
+    </div>
+   </div>
+</section>
+
+<!-- Footer -->
+<section class="footer">
+  <div class="foot">
+    <p>&#169; 2025 <strong>MeroDukan.</strong> All rights reserved</p>
+  </div>
+</section>
+
+<!-- Fetch and Render Products -->
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      const res = await fetch("https://api.escuelajs.co/api/v1/products");
+      const data = await res.json();
+      const productContainer = document.getElementById("productContainer");
+      productContainer.innerHTML = "";
+
+      data.slice(0, 12).forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        card.innerHTML = `
+          <div class="product-top">
+            <a href="/description/${product.id}">
+              <img src="${product.images[0]}" alt="${product.title}">
+            </a>
+            <div class="overlay-right">
+              <button type="button" class="btn1" title="Quick Shop">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+              <button type="button" class="btn1" title="Favorite">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </button>
+              <button type="button" class="btn1" title="Add to cart">
+                <i class="fa-solid fa-basket-shopping"></i>
+              </button>
+            </div>
+          </div>
+          <div class="product-bottom">
+            <div class="icon">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <h3>${product.title}</h3>
+            <h5>$${product.price}</h5>
+          </div>
+        `;
+
+        productContainer.appendChild(card);
+      });
+    } catch (error) {
+      console.error("Error fetching products:", error);
+    }
+  });
+</script>
+<script src="/home.js"></script>
+</body>
+</html>
